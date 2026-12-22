@@ -52,6 +52,7 @@
 - `get_today_summary`：今日行程、今天到期、逾期三組彙整。
 - 早上提醒：`morning_digest_prepare` 由排程 agent 呼叫取得程式彙整文字與是否放送，放送後以 `morning_digest_report` 回報，`morning_digest_status` 查狀態。注意：空間內啟動的背景任務沒有傳訊息到聊天室的工具，放送必須走 agent 排程的 delivery，不要用背景任務傳送。
 - 轉交專用：`add_relay_item`、`list_relay_sources`、`set_relay_source`、`delete_relay_source`（見下節）。
+- 共同交辦：`get_relay_target`／`set_relay_target`（交辦對象名稱）、`queue_relay`（依 item_id 排入待送，防重複、失敗重置）、`list_outbox`（待送清單含完整項目）、`mark_outbox`（標記 sent/failed）；`add_item` 接受 `relay_to` 一併建立待轉交紀錄。
 
 ## 轉交分享（第一種 Muse 分享：經主人 Muse 轉交）
 
@@ -69,6 +70,13 @@
 5. 主人的 Muse 每次新增都通知主人，並只向對方回報這一筆已新增，不透露清單其他內容。
 
 介面：交辦設定區放一小段說明（對方看不到清單、只能交辦新增、不能查詢／修改／刪除、前提是先建立 Muse 連線），下方是名單管理：新增名稱、啟用開關、移除（移除前確認）。說明不要放在日期下方。
+
+### 共同交辦（同時新增兩邊）
+
+同一筆同時進兩人的備忘錄，兩種觸發方式，兩邊各自完成、不同步：
+
+- **口令版**：主人對自己的 Muse 說「交辦兩邊：……」，Muse 先寫主人的備忘錄（標共同標籤），再交給對方的 Muse 以 `add_relay_item` 寫入對方備忘錄；兩邊都成功才回報，對方那邊失敗時主人那筆保留並告知可補送。
+- **按鈕版**：空間「交辦」分頁設定交辦對象名稱後，新增表單出現「同時交辦給 X」開關、卡片出現「交辦給對方」按鈕。按下先存本機並排入待送佇列（outbox），卡片顯示待送／已送／失敗徽章；主人的 Muse 撿送（`list_outbox` → 交給對方 Muse → `mark_outbox`），不是即時。刪除項目取消其未送紀錄。
 
 注意事項：
 
