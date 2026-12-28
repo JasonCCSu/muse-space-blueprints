@@ -28,7 +28,7 @@
 | type | todo／event／note |
 | title、content、category | 標題必填；分類預設「其他」 |
 | priority、status | 待辦：高／中／低，pending／in_progress／done；行程：scheduled／done／cancelled；備忘：active／done |
-| due_at | 待辦截止；只給日期代表當天 23:59 |
+| due_at、due_has_time | 待辦截止；表單拆「截止日期」＋「時間（選填）」，時間留空只到日期（存當天 23:59、due_has_time=false，顯示只給日期不出現 23:59），有填時間才顯示時間；actions 與轉交都保留旗標 |
 | start_at、end_at | 行程時段；未給結束預設 1 小時，結束須晚於開始 |
 | all_day | 全天行程旗標；表單有「全天」開關，開啟只選日期，存當天 00:00–23:59，卡片／小工具／早上提醒顯示「全天」；add/update/relay actions 都接受並保留 |
 | location、participants | 行程用地點／連結與參與者 |
